@@ -1473,6 +1473,294 @@
             }
         }
 
+    
+        /* ==================== Larger typography and floating navigation ==================== */
+
+        html {
+            font-size: 18px;
+        }
+
+        /* Cover typography */
+        .geostereo-cover__content {
+            width: min(1460px, calc(100% - 52px));
+            padding-top: 76px;
+            padding-bottom: 150px;
+        }
+
+        .geostereo-cover__eyebrow {
+            font-size: 1.12rem !important;
+            padding: 11px 21px;
+        }
+
+        .geostereo-cover__brand-logo {
+            width: clamp(108px, 10vw, 158px);
+            height: clamp(108px, 10vw, 158px);
+        }
+
+        .geostereo-cover__brand {
+            font-size: clamp(6.4rem, 11.6vw, 11.4rem) !important;
+        }
+
+        .geostereo-cover__subtitle {
+            max-width: 1240px;
+            margin-top: 42px;
+            font-size: clamp(2.05rem, 3.15vw, 3.12rem) !important;
+            line-height: 1.30;
+        }
+
+        .geostereo-cover__authors {
+            width: min(1320px, 100%);
+            margin-top: 34px;
+        }
+
+        .geostereo-cover__author-list {
+            gap: 12px 28px;
+        }
+
+        .geostereo-cover__author-list a {
+            font-size: clamp(1.20rem, 1.55vw, 1.43rem);
+            line-height: 1.65;
+        }
+
+        .geostereo-cover__affiliations {
+            max-width: 1280px;
+            margin-top: 14px;
+            font-size: clamp(0.94rem, 1.14vw, 1.10rem);
+            line-height: 1.75;
+        }
+
+        .geostereo-cover__author-note {
+            margin-top: 9px;
+            font-size: 0.91rem;
+        }
+
+        .geostereo-cover__project-links {
+            margin-top: 28px;
+        }
+
+        .geostereo-cover__project-link {
+            min-height: 50px;
+            padding: 0 23px;
+            font-size: 1.05rem;
+        }
+
+        .geostereo-cover__nav a {
+            padding: 12px 21px;
+            font-size: 1.08rem;
+        }
+
+        /* Project leader badge */
+        .author-with-role {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .author-role {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+            padding: 3px 9px;
+            border: 1px solid rgba(126, 218, 255, 0.42);
+            border-radius: 999px;
+            background: rgba(55, 144, 190, 0.20);
+            color: #a9e8ff;
+            font-family: "Google Sans", "Noto Sans", sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: 0.045em;
+            text-transform: uppercase;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* Body typography */
+        body > section:not(.geostereo-cover) .title.is-3 {
+            font-size: clamp(3rem, 4.7vw, 4.35rem) !important;
+        }
+
+        #abstract .container {
+            max-width: 1160px !important;
+        }
+
+        #abstract .content {
+            max-width: 1100px;
+        }
+
+        #abstract .content p {
+            font-size: clamp(1.28rem, 1.55vw, 1.48rem) !important;
+            line-height: 1.90 !important;
+        }
+
+        #teaser .subtitle {
+            font-size: clamp(1.25rem, 1.55vw, 1.47rem) !important;
+            line-height: 1.78 !important;
+        }
+
+        .project-figure-caption {
+            font-size: clamp(1.16rem, 1.42vw, 1.33rem);
+            line-height: 1.80;
+        }
+
+        .innovation-index {
+            font-size: 0.96rem;
+        }
+
+        .innovation-card h3 {
+            font-size: clamp(1.38rem, 1.72vw, 1.67rem);
+        }
+
+        .innovation-card p {
+            font-size: clamp(1.08rem, 1.28vw, 1.23rem);
+            line-height: 1.75;
+        }
+
+        .comparison-caption h3 {
+            font-size: clamp(1.42rem, 1.75vw, 1.68rem);
+        }
+
+        .comparison-caption p,
+        .section-description {
+            font-size: clamp(1.10rem, 1.32vw, 1.26rem);
+        }
+
+        /* Floating navigation shown after leaving the cover */
+        .floating-section-nav {
+            position: fixed;
+            top: 20px;
+            right: 24px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.17);
+            border-radius: 999px;
+            background: rgba(5, 12, 23, 0.76);
+            box-shadow:
+                0 16px 44px rgba(0, 0, 0, 0.34),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-14px);
+            pointer-events: none;
+            transition:
+                opacity 220ms ease,
+                visibility 220ms ease,
+                transform 220ms ease;
+        }
+
+        .floating-section-nav.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .floating-section-nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 42px;
+            padding: 0 16px;
+            border-radius: 999px;
+            color: rgba(235, 245, 255, 0.82);
+            font-family: "Google Sans", "Noto Sans", sans-serif;
+            font-size: 0.96rem;
+            font-weight: 650;
+            text-decoration: none;
+            white-space: nowrap;
+            transition:
+                color 160ms ease,
+                background 160ms ease,
+                transform 160ms ease;
+        }
+
+        .floating-section-nav a:hover,
+        .floating-section-nav a.is-active {
+            color: #ffffff;
+            background: rgba(114, 202, 255, 0.16);
+            transform: translateY(-1px);
+        }
+
+        @media screen and (max-width: 900px) {
+            html {
+                font-size: 16px;
+            }
+
+            .geostereo-cover__content {
+                padding-top: 72px;
+                padding-bottom: 150px;
+            }
+
+            .geostereo-cover__brand {
+                font-size: clamp(4.5rem, 17vw, 7.5rem) !important;
+            }
+
+            .geostereo-cover__subtitle {
+                font-size: clamp(1.55rem, 4.6vw, 2.10rem) !important;
+            }
+
+            .geostereo-cover__author-list a {
+                font-size: 1.02rem;
+            }
+
+            .author-role {
+                font-size: 0.60rem;
+                padding: 3px 7px;
+            }
+
+            .floating-section-nav {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+                justify-content: flex-end;
+                overflow-x: auto;
+                border-radius: 16px;
+                scrollbar-width: none;
+            }
+
+            .floating-section-nav::-webkit-scrollbar {
+                display: none;
+            }
+
+            .floating-section-nav a {
+                min-height: 38px;
+                padding: 0 13px;
+                font-size: 0.88rem;
+            }
+        }
+
+        @media screen and (max-width: 560px) {
+            .geostereo-cover__brand-row {
+                flex-direction: column;
+            }
+
+            .geostereo-cover__brand-logo {
+                width: 78px;
+                height: 78px;
+            }
+
+            .geostereo-cover__brand {
+                font-size: clamp(3.65rem, 18vw, 5.2rem) !important;
+            }
+
+            .geostereo-cover__subtitle {
+                margin-top: 30px;
+                font-size: 1.42rem !important;
+            }
+
+            .author-with-role {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .floating-section-nav {
+                justify-content: flex-start;
+            }
+        }
+
     </style>
 </head>
 
@@ -1535,7 +1823,7 @@
                 <div class="geostereo-cover__author-list">
                     <a href="mailto:qizhewei@bit.edu.cn">Qizhe Wei<sup>*1</sup></a>
                     <a href="mailto:xianda_guo@163.com">Xianda Guo<sup>*2</sup></a>
-                    <a href="mailto:daniellesry@gmail.com">Shaocong Xu<sup>1</sup></a>
+                    <a href="mailto:daniellesry@gmail.com" class="author-with-role">Shaocong Xu<sup>1</sup><span class="author-role">Project Leader</span></a>
                     <a href="mailto:link05021124@gmail.com">Hong Li<sup>1,3</sup></a>
                     <a href="mailto:runyi.yang@insait.ai">Runyi Yang<sup>4</sup></a>
                     <a href="mailto:zhaohao@air.tsinghua.edu.cn">Hao Zhao<sup>‡1,5</sup></a>
@@ -1592,6 +1880,16 @@
 
         <div class="geostereo-cover__scroll" aria-hidden="true">Scroll</div>
     </section>
+
+
+    <nav class="floating-section-nav" id="floating-section-nav"
+        aria-label="Floating section navigation">
+        <a href="#abstract">Abstract</a>
+        <a href="#overview">Overview</a>
+        <a href="#camparison">Camparison</a>
+        <a href="#video_results">Video Results</a>
+    </nav>
+
 <section class="section hero is-light" id="abstract">
         <div class="container is-max-desktop">
             <div class="columns is-centered has-text-centered">
@@ -1845,7 +2143,49 @@
     </section>
 
 
-    </body>
+    
+<script>
+    (() => {
+        const floatingNav = document.getElementById("floating-section-nav");
+        const cover = document.getElementById("home");
+        const links = floatingNav
+            ? Array.from(floatingNav.querySelectorAll('a[href^="#"]'))
+            : [];
+        const sections = links
+            .map((link) => document.querySelector(link.getAttribute("href")))
+            .filter(Boolean);
+
+        if (!floatingNav || !cover) {
+            return;
+        }
+
+        const updateFloatingNav = () => {
+            const coverBottom = cover.getBoundingClientRect().bottom;
+            floatingNav.classList.toggle("is-visible", coverBottom <= 90);
+
+            let activeId = "";
+            const referenceY = 150;
+
+            sections.forEach((section) => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= referenceY && rect.bottom > referenceY) {
+                    activeId = section.id;
+                }
+            });
+
+            links.forEach((link) => {
+                const isActive = link.getAttribute("href") === `#${activeId}`;
+                link.classList.toggle("is-active", isActive);
+            });
+        };
+
+        window.addEventListener("scroll", updateFloatingNav, { passive: true });
+        window.addEventListener("resize", updateFloatingNav);
+        updateFloatingNav();
+    })();
+</script>
+
+</body>
 
 
 </html>
