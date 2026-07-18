@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="description"
+        content="GeoStereo: A Unified Stereo Geometry Estimation Framework for Disparity and Surface Normal">
+    <meta name="keywords" content="Stereo Matching, Surface Normal Estimation, Diffusion Model">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>GeoStereo: A Unified Stereo Geometry Estimation Framework for Disparity and Surface Normal</title>
+    <link rel="icon" type="image/x-icon" href="static/images/teaser_01.png">
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="static/css/bulma.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script defer src="static/js/fontawesome.all.min.js"></script>
+    <script src="static/js/index.js"></script>
+
+    <style>
+        .teaser-split {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 24px;
+            align-items: start;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .teaser-panel img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            background: #f5f5f5;
+        }
+
+        .teaser-panel .panel-caption {
+            margin-top: 10px;
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .image-gallery {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+
+        .comparison-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        }
+
+        .comparison-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #f5f5f5;
+        }
+
+        .comparison-caption {
+            padding: 14px 18px 18px;
+            text-align: center;
+        }
+
+        .comparison-caption h3 {
+            margin-bottom: 6px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #363636;
+        }
+
+        .comparison-caption p {
+            margin: 0;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .section-description {
+            max-width: 960px;
+            margin: 0 auto 24px;
+        }
+
+        .abstract-figure-wrapper {
+            max-width: 1100px;
+            margin: 28px auto 0;
+            text-align: center;
+        }
+
+        .abstract-figure-wrapper img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+            background: #f5f5f5;
+        }
+
+        .abstract-figure-caption {
+            margin-top: 12px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        
+        .video-gallery {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+            align-items: start;
+        }
+
+        .video-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        }
+
+        .video-wrapper {
+            width: 100%;
+            background: #000;
+        }
+
+        .video-wrapper video {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #000;
+        }
+    
+
+
+
+
+        /* ==================== GeoStereo video cover ==================== */
+        .geostereo-cover {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #050a12;
+            color: #ffffff;
+            isolation: isolate;
+        }
+
+        .geostereo-cover__video,
+        .geostereo-cover__fallback {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -4;
+        }
+
+        .geostereo-cover__video {
+            filter: saturate(0.9) contrast(1.06) brightness(0.74);
+        }
+
+        .geostereo-cover__fallback {
+            background:
+                radial-gradient(circle at 20% 20%, rgba(36, 169, 255, 0.24), transparent 34%),
+                radial-gradient(circle at 78% 66%, rgba(108, 92, 231, 0.22), transparent 38%),
+                linear-gradient(135deg, #07111f 0%, #101b30 46%, #071019 100%);
+        }
+
+        .geostereo-cover::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -3;
+            background:
+                linear-gradient(180deg, rgba(3, 8, 16, 0.48) 0%, rgba(3, 8, 16, 0.22) 42%, rgba(3, 8, 16, 0.78) 100%),
+                linear-gradient(90deg, rgba(3, 8, 16, 0.28), transparent 45%, rgba(3, 8, 16, 0.18));
+        }
+
+        .geostereo-cover::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            opacity: 0.18;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.25), transparent 72%);
+        }
+
+        .geostereo-cover__glow {
+            position: absolute;
+            width: min(78vw, 1100px);
+            height: min(52vw, 720px);
+            left: 50%;
+            top: 43%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(70, 178, 255, 0.16) 0%, rgba(91, 102, 255, 0.08) 38%, transparent 72%);
+            filter: blur(12px);
+            pointer-events: none;
+        }
+
+        .geostereo-cover__content {
+            width: min(1180px, calc(100% - 40px));
+            padding: 112px 0 132px;
+            text-align: center;
+        }
+
+        .geostereo-cover__eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+            padding: 8px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            background: rgba(8, 17, 31, 0.38);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 10px 32px rgba(0,0,0,0.14);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            color: rgba(255,255,255,0.88);
+            font-family: "Google Sans", "Noto Sans", sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        .geostereo-cover__eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #70d6ff;
+            box-shadow: 0 0 18px rgba(112, 214, 255, 0.95);
+        }
+
+        .geostereo-cover__brand {
+            margin: 0;
+            font-family: "Google Sans", "Noto Sans", sans-serif;
+            font-size: clamp(4.7rem, 11vw, 9.8rem);
+            font-weight: 800;
+            line-height: 0.88;
+            letter-spacing: -0.07em;
+            text-shadow: 0 8px 42px rgba(0, 0, 0, 0.28);
+        }
+
+        .geostereo-cover__brand span {
+            display: inline-block;
+            padding-right: 0.07em;
+            color: transparent;
+            background: linear-gradient(118deg, #ffffff 8%, #c9f1ff 42%, #9bb6ff 70%, #ffffff 96%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .geostereo-cover__subtitle {
+            max-width: 950px;
+            margin: 32px auto 0;
+            color: rgba(255,255,255,0.94);
+            font-family: "Google Sans", "Noto Sans", sans-serif;
+            font-size: clamp(1.45rem, 3vw, 2.45rem);
+            font-weight: 500;
+            line-height: 1.28;
+            letter-spacing: -0.025em;
+            text-wrap: balance;
+            text-shadow: 0 3px 20px rgba(0,0,0,0.48);
+        }
+
+        .geostereo-cover__subtitle strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .geostereo-cover__authors {
+            margin: 28px auto 0;
+            color: rgba(255,255,255,0.78);
+            font-family: "Noto Sans", sans-serif;
+            font-size: clamp(0.98rem, 1.6vw, 1.18rem);
+            line-height: 1.7;
+        }
+
+        .geostereo-cover__authors .submission {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .geostereo-cover__actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 34px;
+        }
+
+        .geostereo-cover__button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 0 20px;
+            border: 1px solid rgba(255,255,255,0.22);
+            border-radius: 999px;
+            background: rgba(7, 14, 26, 0.34);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 12px 28px rgba(0,0,0,0.16);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            color: #ffffff;
+            font-family: "Google Sans", "Noto Sans", sans-serif;
+            font-size: 0.96rem;
+            font-weight: 600;
+            transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+        }
+
+        .geostereo-cover__button:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+            border-color: rgba(255,255,255,0.48);
+            background: rgba(255,255,255,0.14);
+        }
+
+        .geostereo-cover__button.is-primary {
+            color: #08111f;
+            border-color: rgba(255,255,255,0.86);
+            background: rgba(255,255,255,0.93);
+        }
+
+        .geostereo-cover__button.is-primary:hover {
+            color: #08111f;
+            background: #ffffff;
+        }
+
+        .geostereo-cover__nav-wrap {
+            position: absolute;
+            left: 50%;
+            bottom: 26px;
+            transform: translateX(-50%);
+            width: min(880px, calc(100% - 32px));
+        }
+
+        .geostereo-cover__nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 8px;
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 999px;
+            background: rgba(5, 11, 21, 0.47);
+            box-shadow: 0 16px 46px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.09);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .geostereo-cover__nav a {
+            flex: 0 1 auto;
+            padding: 10px 17px;
+            border-radius: 999px;
+            color: rgba(255,255,255,0.78);
+            font-family: "Google Sans", "Noto Sans", sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: color 180ms ease, background 180ms ease;
+        }
+
+        .geostereo-cover__nav a:hover {
+            color: #ffffff;
+            background: rgba(255,255,255,0.12);
+        }
+
+        .geostereo-cover__scroll {
+            position: absolute;
+            right: 30px;
+            bottom: 35px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255,255,255,0.6);
+            font-family: "Google Sans", sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            writing-mode: vertical-rl;
+        }
+
+        .geostereo-cover__scroll::after {
+            content: "";
+            width: 1px;
+            height: 44px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.65), transparent);
+        }
+
+        @media screen and (max-width: 900px) {
+            .geostereo-cover__content {
+                padding: 90px 0 146px;
+            }
+
+            .geostereo-cover__brand {
+                font-size: clamp(4rem, 18vw, 7rem);
+            }
+
+            .geostereo-cover__subtitle {
+                margin-top: 24px;
+            }
+
+            .geostereo-cover__nav {
+                overflow-x: auto;
+                justify-content: flex-start;
+                scrollbar-width: none;
+            }
+
+            .geostereo-cover__nav::-webkit-scrollbar {
+                display: none;
+            }
+
+            .geostereo-cover__scroll {
+                display: none;
+            }
+        }
+
+        @media screen and (max-width: 560px) {
+            .geostereo-cover__content {
+                width: min(100% - 28px, 1180px);
+            }
+
+            .geostereo-cover__eyebrow {
+                font-size: 0.7rem;
+                letter-spacing: 0.09em;
+            }
+
+            .geostereo-cover__brand {
+                font-size: clamp(3.55rem, 20vw, 5.8rem);
+            }
+
+            .geostereo-cover__subtitle {
+                font-size: 1.3rem;
+            }
+
+            .geostereo-cover__authors {
+                font-size: 0.93rem;
+            }
+
+            .geostereo-cover__actions {
+                gap: 9px;
+            }
+
+            .geostereo-cover__button {
+                min-height: 42px;
+                padding: 0 16px;
+                font-size: 0.89rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .geostereo-cover__video {
+                display: none;
+            }
+
+            .geostereo-cover__button,
+            .geostereo-cover__nav a {
+                transition: none;
+            }
+        }
+
+        @media screen and (max-width: 900px) {
+            .teaser-split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==================== Full-page dark video background ==================== */
+        html {
+            background: #050a12;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            position: relative;
+            min-height: 100%;
+            margin: 0;
+            overflow-x: hidden;
+            background: transparent !important;
+            color: rgba(244, 249, 255, 0.92);
+        }
+
+        .geostereo-page-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -20;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(36, 169, 255, 0.24), transparent 34%),
+                radial-gradient(circle at 78% 66%, rgba(108, 92, 231, 0.22), transparent 38%),
+                linear-gradient(135deg, #07111f 0%, #101b30 46%, #071019 100%);
+            pointer-events: none;
+        }
+
+        .geostereo-page-bg video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(0.86) contrast(1.08) brightness(0.48);
+        }
+
+        .geostereo-page-bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(3, 8, 16, 0.48) 0%, rgba(3, 8, 16, 0.62) 48%, rgba(3, 8, 16, 0.80) 100%),
+                radial-gradient(circle at 50% 18%, rgba(74, 166, 255, 0.10), transparent 44%);
+        }
+
+        .geostereo-page-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.12;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+            background-size: 64px 64px;
+        }
+
+        .geostereo-cover {
+            background: transparent !important;
+        }
+
+        .geostereo-cover::before {
+            background:
+                linear-gradient(180deg, rgba(3, 8, 16, 0.18) 0%, rgba(3, 8, 16, 0.12) 42%, rgba(3, 8, 16, 0.58) 100%),
+                linear-gradient(90deg, rgba(3, 8, 16, 0.18), transparent 45%, rgba(3, 8, 16, 0.12));
+        }
+
+        body > section:not(.geostereo-cover) {
+            position: relative;
+            z-index: 1;
+            background:
+                linear-gradient(180deg, rgba(5, 10, 18, 0.72), rgba(5, 10, 18, 0.84)) !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
+        }
+
+        body > section:not(.geostereo-cover):nth-of-type(even) {
+            background:
+                linear-gradient(180deg, rgba(8, 15, 27, 0.74), rgba(5, 10, 18, 0.86)) !important;
+        }
+
+        body > section:not(.geostereo-cover) .title,
+        body > section:not(.geostereo-cover) .subtitle,
+        body > section:not(.geostereo-cover) .content,
+        body > section:not(.geostereo-cover) .content p,
+        body > section:not(.geostereo-cover) .section-description {
+            color: rgba(246, 250, 255, 0.94) !important;
+        }
+
+        body > section:not(.geostereo-cover) .panel-caption,
+        body > section:not(.geostereo-cover) .abstract-figure-caption,
+        body > section:not(.geostereo-cover) .comparison-caption p {
+            color: rgba(221, 232, 244, 0.74) !important;
+        }
+
+        .comparison-card,
+        .video-card {
+            background: rgba(8, 16, 29, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            box-shadow: 0 18px 54px rgba(0, 0, 0, 0.30);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .comparison-caption h3 {
+            color: rgba(255, 255, 255, 0.94);
+        }
+
+        .teaser-panel img,
+        .abstract-figure-wrapper img,
+        .comparison-card img {
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.34);
+        }
+
+        .geostereo-cover__authors {
+            margin-top: 30px;
+        }
+
+        .geostereo-cover__author-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 22px;
+            color: rgba(255, 255, 255, 0.94);
+            font-family: "Google Sans", "Noto Sans", sans-serif;
+            font-size: clamp(1.02rem, 1.65vw, 1.24rem);
+            font-weight: 600;
+        }
+
+        .geostereo-cover__author-list span {
+            white-space: nowrap;
+        }
+
+        .geostereo-cover__author-list sup {
+            margin-left: 2px;
+            color: #9edfff;
+            font-size: 0.66em;
+            font-weight: 700;
+        }
+
+        .geostereo-cover__affiliations {
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.66);
+            font-size: clamp(0.84rem, 1.3vw, 0.98rem);
+            line-height: 1.65;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .geostereo-page-bg video {
+                display: none;
+            }
+        }
+
+    
+        /* ==================== Typography refinement ==================== */
+        .geostereo-cover__content {
+            width: min(1240px, calc(100% - 44px));
+            padding-top: 92px;
+        }
+
+        .geostereo-cover__brand {
+            position: relative;
+            display: inline-flex;
+            align-items: baseline;
+            justify-content: center;
+            margin: 0;
+            padding: 0 0.08em 0.10em;
+            font-family: "Google Sans", "Noto Sans", sans-serif;
+            font-size: clamp(5.2rem, 10vw, 9.3rem);
+            font-weight: 800;
+            line-height: 0.92;
+            letter-spacing: -0.065em;
+            filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.34));
+        }
+
+        .geostereo-cover__brand::before {
+            content: "";
+            position: absolute;
+            left: 9%;
+            right: 7%;
+            bottom: -0.13em;
+            height: 0.055em;
+            border-radius: 999px;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(112, 214, 255, 0.92) 20%,
+                rgba(154, 179, 255, 0.95) 70%,
+                transparent 100%
+            );
+            box-shadow:
+                0 0 18px rgba(112, 214, 255, 0.52),
+                0 0 34px rgba(132, 148, 255, 0.28);
+        }
+
+        .geostereo-cover__brand::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -0.48em;
+            width: min(720px, 72vw);
+            height: 92px;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background: radial-gradient(
+                ellipse,
+                rgba(73, 171, 255, 0.19) 0%,
+                rgba(93, 107, 255, 0.09) 44%,
+                transparent 74%
+            );
+            filter: blur(14px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .geostereo-cover__brand .brand-geo,
+        .geostereo-cover__brand .brand-stereo {
+            display: inline-block;
+            padding-right: 0.035em;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            text-shadow: none;
+        }
+
+        .geostereo-cover__brand .brand-geo {
+            background-image: linear-gradient(
+                150deg,
+                #ffffff 4%,
+                #d8f6ff 42%,
+                #7edcff 100%
+            );
+        }
+
+        .geostereo-cover__brand .brand-stereo {
+            margin-left: 0.015em;
+            background-image: linear-gradient(
+                145deg,
+                #d8ecff 4%,
+                #a9bbff 48%,
+                #ffffff 100%
+            );
+        }
+
+        .geostereo-cover__subtitle {
+            max-width: 1020px;
+            margin-top: 40px;
+            font-size: clamp(1.62rem, 2.55vw, 2.42rem);
+            font-weight: 500;
+            line-height: 1.34;
+            letter-spacing: -0.028em;
+        }
+
+        .geostereo-cover__subtitle strong {
+            position: relative;
+            color: #ffffff;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .geostereo-cover__subtitle strong::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -0.12em;
+            height: 2px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #6fd6ff, #aab7ff);
+            opacity: 0.86;
+        }
+
+        .geostereo-cover__author-list {
+            font-size: clamp(1.08rem, 1.6vw, 1.26rem);
+        }
+
+        .geostereo-cover__affiliations {
+            font-size: clamp(0.94rem, 1.22vw, 1.06rem);
+        }
+
+        body > section:not(.geostereo-cover) {
+            padding-top: 5.4rem;
+            padding-bottom: 5.4rem;
+        }
+
+        #teaser .hero-body {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        body > section:not(.geostereo-cover) .title.is-3 {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2.2rem !important;
+            padding-bottom: 0.42em;
+            font-family: "Google Sans", "Noto Sans", sans-serif;
+            font-size: clamp(2.45rem, 4.3vw, 3.8rem) !important;
+            font-weight: 750 !important;
+            line-height: 1.08;
+            letter-spacing: -0.045em;
+            color: #ffffff !important;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+        }
+
+        body > section:not(.geostereo-cover) .title.is-3::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 78px;
+            height: 4px;
+            transform: translateX(-50%);
+            border-radius: 999px;
+            background: linear-gradient(90deg, #66d4ff, #9eaaff);
+            box-shadow: 0 0 22px rgba(102, 212, 255, 0.36);
+        }
+
+        #abstract .container {
+            max-width: 1040px !important;
+        }
+
+        #abstract .column.is-four-fifths {
+            width: 100%;
+        }
+
+        #abstract .content {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        #abstract .content p {
+            font-size: clamp(1.12rem, 1.45vw, 1.29rem) !important;
+            line-height: 1.92 !important;
+            letter-spacing: 0.002em;
+            color: rgba(239, 246, 255, 0.91) !important;
+        }
+
+        .section-description {
+            max-width: 1000px;
+            margin-bottom: 2.1rem;
+            font-size: clamp(1.06rem, 1.35vw, 1.22rem);
+            line-height: 1.82;
+        }
+
+        #teaser .subtitle {
+            max-width: 1120px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: clamp(1.10rem, 1.45vw, 1.30rem) !important;
+            line-height: 1.76 !important;
+            color: rgba(237, 246, 255, 0.90) !important;
+        }
+
+        .abstract-figure-caption {
+            max-width: 1040px;
+            margin: 18px auto 0;
+            font-size: clamp(1.05rem, 1.35vw, 1.21rem);
+            line-height: 1.75;
+        }
+
+        .comparison-caption h3 {
+            font-size: clamp(1.22rem, 1.55vw, 1.45rem);
+        }
+
+        .comparison-caption p {
+            font-size: clamp(1rem, 1.2vw, 1.12rem);
+            line-height: 1.72;
+        }
+
+        .geostereo-cover__nav a {
+            font-size: 0.98rem;
+            padding: 11px 19px;
+        }
+
+        @media screen and (max-width: 900px) {
+            .geostereo-cover__brand {
+                font-size: clamp(4.25rem, 17vw, 7rem);
+                letter-spacing: -0.055em;
+            }
+
+            .geostereo-cover__subtitle {
+                font-size: clamp(1.35rem, 4vw, 1.85rem);
+            }
+
+            body > section:not(.geostereo-cover) {
+                padding-top: 4.2rem;
+                padding-bottom: 4.2rem;
+            }
+
+            body > section:not(.geostereo-cover) .title.is-3 {
+                font-size: clamp(2.2rem, 8vw, 3rem) !important;
+            }
+
+            #abstract .content p {
+                font-size: 1.08rem !important;
+                line-height: 1.82 !important;
+            }
+        }
+
+        @media screen and (max-width: 560px) {
+            .geostereo-cover__brand {
+                font-size: clamp(3.75rem, 19vw, 5.4rem);
+            }
+
+            .geostereo-cover__subtitle {
+                margin-top: 34px;
+                font-size: 1.28rem;
+                line-height: 1.42;
+            }
+
+            body > section:not(.geostereo-cover) .title.is-3 {
+                font-size: 2.18rem !important;
+            }
+
+            #abstract .content p,
+            #teaser .subtitle,
+            .section-description,
+            .abstract-figure-caption {
+                font-size: 1.03rem !important;
+            }
+        }
+
+    
+        /* ==================== Top badge logo refinement ==================== */
+        .geostereo-cover__eyebrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 26px;
+            padding: 10px 18px 10px 14px;
+        }
+
+        .geostereo-cover__eyebrow-logo {
+            width: 38px;
+            height: 38px;
+            object-fit: cover;
+            border-radius: 10px;
+            flex: 0 0 auto;
+            box-shadow:
+                0 0 0 1px rgba(255,255,255,0.10),
+                0 8px 20px rgba(0,0,0,0.24);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .geostereo-cover__eyebrow span {
+            display: inline-block;
+            line-height: 1;
+            transform: translateY(1px);
+        }
+
+        @media screen and (max-width: 560px) {
+            .geostereo-cover__eyebrow {
+                gap: 10px;
+                padding: 9px 14px 9px 12px;
+            }
+
+            .geostereo-cover__eyebrow-logo {
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+            }
+        }
+
+    
+        /* ==================== Venue above title; logo left of title ==================== */
+        .geostereo-cover__eyebrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding: 8px 16px;
+        }
+
+        .geostereo-cover__brand-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(18px, 2.4vw, 34px);
+            width: 100%;
+        }
+
+        .geostereo-cover__brand-logo {
+            width: clamp(86px, 9vw, 138px);
+            height: clamp(86px, 9vw, 138px);
+            flex: 0 0 auto;
+            object-fit: cover;
+            border-radius: clamp(18px, 2vw, 28px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(8, 18, 32, 0.56);
+            box-shadow:
+                0 24px 58px rgba(0, 0, 0, 0.34),
+                0 0 36px rgba(104, 202, 255, 0.18),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .geostereo-cover__brand-row .geostereo-cover__brand {
+            flex: 0 1 auto;
+        }
+
+        @media screen and (max-width: 700px) {
+            .geostereo-cover__brand-row {
+                gap: 14px;
+            }
+
+            .geostereo-cover__brand-logo {
+                width: clamp(58px, 15vw, 82px);
+                height: clamp(58px, 15vw, 82px);
+                border-radius: 16px;
+            }
+
+            .geostereo-cover__brand-row .geostereo-cover__brand {
+                font-size: clamp(3.15rem, 15vw, 5.2rem);
+            }
+        }
+
+        @media screen and (max-width: 430px) {
+            .geostereo-cover__brand-row {
+                gap: 10px;
+            }
+
+            .geostereo-cover__brand-logo {
+                width: 54px;
+                height: 54px;
+                border-radius: 13px;
+            }
+
+            .geostereo-cover__brand-row .geostereo-cover__brand {
+                font-size: clamp(2.85rem, 14vw, 4.2rem);
+            }
+        }
+
+    
+        /* ==================== GeoStereo spacing refinement ==================== */
+        .geostereo-cover__brand {
+            letter-spacing: -0.02em !important;
+        }
+
+        .geostereo-cover__brand .brand-geo,
+        .geostereo-cover__brand .brand-stereo {
+            letter-spacing: 0.035em;
+        }
+
+        .geostereo-cover__brand .brand-stereo {
+            margin-left: 0.055em;
+        }
+
+        @media screen and (max-width: 700px) {
+            .geostereo-cover__brand {
+                letter-spacing: -0.01em !important;
+            }
+
+            .geostereo-cover__brand .brand-geo,
+            .geostereo-cover__brand .brand-stereo {
+                letter-spacing: 0.022em;
+            }
+        }
+
+    
+        /* ==================== Single Abstract layout ==================== */
+        #abstract .abstract-figure-wrapper {
+            margin-top: 3rem;
+        }
+
+        #abstract .abstract-figure-wrapper img {
+            width: 100%;
+        }
+
+        #abstract .abstract-figure-caption {
+            margin-top: 1rem;
+        }
+
+    
+        /* ==================== Final title refinement ==================== */
+        .geostereo-cover__brand {
+            letter-spacing: -0.032em !important;
+        }
+
+        .geostereo-cover__brand .brand-geo,
+        .geostereo-cover__brand .brand-stereo {
+            letter-spacing: 0.022em;
+        }
+
+        .geostereo-cover__brand .brand-stereo {
+            margin-left: 0.038em;
+        }
+
+        .geostereo-cover__subtitle {
+            max-width: 1080px;
+            font-size: clamp(1.78rem, 2.8vw, 2.68rem) !important;
+            line-height: 1.30;
+        }
+
+        #abstract .abstract-figure-wrapper {
+            margin-top: 3.2rem;
+        }
+
+        @media screen and (max-width: 700px) {
+            .geostereo-cover__brand {
+                letter-spacing: -0.022em !important;
+            }
+
+            .geostereo-cover__brand .brand-geo,
+            .geostereo-cover__brand .brand-stereo {
+                letter-spacing: 0.015em;
+            }
+
+            .geostereo-cover__brand .brand-stereo {
+                margin-left: 0.028em;
+            }
+
+            .geostereo-cover__subtitle {
+                font-size: clamp(1.42rem, 4.4vw, 1.98rem) !important;
+            }
+        }
+
+        @media screen and (max-width: 430px) {
+            .geostereo-cover__subtitle {
+                font-size: 1.34rem !important;
+            }
+        }
+
+    
+        /* ==================== Author and project-link refinement ==================== */
+        .geostereo-cover__authors {
+            width: min(1120px, 100%);
+            margin: 30px auto 0;
+        }
+
+        .geostereo-cover__author-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 24px;
+        }
+
+        .geostereo-cover__author-list a {
+            color: rgba(255, 255, 255, 0.96);
+            font-family: "Google Sans", "Noto Sans", sans-serif;
+            font-size: clamp(1.04rem, 1.45vw, 1.20rem);
+            font-weight: 600;
+            line-height: 1.6;
+            white-space: nowrap;
+            text-decoration: none;
+            text-shadow: 0 3px 16px rgba(0, 0, 0, 0.34);
+            transition: color 180ms ease, transform 180ms ease;
+        }
+
+        .geostereo-cover__author-list a:hover {
+            color: #99e2ff;
+            transform: translateY(-1px);
+        }
+
+        .geostereo-cover__author-list sup,
+        .geostereo-cover__affiliations sup,
+        .geostereo-cover__author-note sup {
+            margin-left: 2px;
+            color: #9edfff;
+            font-size: 0.67em;
+            font-weight: 700;
+        }
+
+        .geostereo-cover__affiliations {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px 20px;
+            max-width: 1080px;
+            margin: 11px auto 0;
+            color: rgba(255, 255, 255, 0.67);
+            font-family: "Noto Sans", sans-serif;
+            font-size: clamp(0.79rem, 1.05vw, 0.94rem);
+            line-height: 1.65;
+        }
+
+        .geostereo-cover__affiliations span {
+            white-space: normal;
+        }
+
+        .geostereo-cover__author-note {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 20px;
+            margin-top: 7px;
+            color: rgba(255, 255, 255, 0.54);
+            font-family: "Noto Sans", sans-serif;
+            font-size: 0.78rem;
+        }
+
+        .geostereo-cover__project-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .geostereo-cover__project-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 44px;
+            padding: 0 19px;
+            border: 1px solid rgba(255, 255, 255, 0.21);
+            border-radius: 999px;
+            background: rgba(7, 15, 28, 0.46);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.10),
+                0 12px 30px rgba(0, 0, 0, 0.19);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            color: rgba(255, 255, 255, 0.94);
+            font-family: "Google Sans", "Noto Sans", sans-serif;
+            font-size: 0.94rem;
+            font-weight: 650;
+            text-decoration: none;
+            transition:
+                transform 180ms ease,
+                border-color 180ms ease,
+                background 180ms ease,
+                box-shadow 180ms ease;
+        }
+
+        .geostereo-cover__project-link:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+            border-color: rgba(132, 218, 255, 0.62);
+            background: rgba(31, 73, 108, 0.50);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.12),
+                0 15px 34px rgba(0, 0, 0, 0.25),
+                0 0 25px rgba(94, 197, 255, 0.13);
+        }
+
+        .geostereo-cover__project-link i {
+            font-size: 1.16rem;
+        }
+
+        .geostereo-cover__hf-icon {
+            font-size: 1.08rem;
+            line-height: 1;
+        }
+
+        @media screen and (max-width: 700px) {
+            .geostereo-cover__author-list {
+                gap: 5px 16px;
+            }
+
+            .geostereo-cover__affiliations {
+                gap: 3px 12px;
+                font-size: 0.78rem;
+            }
+
+            .geostereo-cover__project-links {
+                margin-top: 20px;
+                gap: 9px;
+            }
+
+            .geostereo-cover__project-link {
+                min-height: 41px;
+                padding: 0 15px;
+                font-size: 0.86rem;
+            }
+        }
+
+    
+        /* ==================== Venue and navigation refinement ==================== */
+        .geostereo-cover__eyebrow {
+            font-size: 1.02rem !important;
+            padding: 10px 19px;
+            letter-spacing: 0.11em;
+        }
+
+        .geostereo-cover__eyebrow-dot {
+            width: 8px;
+            height: 8px;
+        }
+
+        @media screen and (max-width: 560px) {
+            .geostereo-cover__eyebrow {
+                font-size: 0.86rem !important;
+                padding: 9px 15px;
+                letter-spacing: 0.08em;
+            }
+        }
+
+    
+        #abstract,
+        #overview,
+        #sota_comparison,
+        #video_results {
+            scroll-margin-top: 28px;
+        }
+
+    
+        /* ==================== Overview and Camparison ==================== */
+        .project-figure-wrapper {
+            width: min(1280px, calc(100% - 48px));
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .project-figure-wrapper--wide {
+            width: min(1380px, calc(100% - 48px));
+        }
+
+        .project-figure-wrapper img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.97);
+            box-shadow: 0 20px 58px rgba(0, 0, 0, 0.36);
+        }
+
+        .project-figure-caption {
+            max-width: 1140px;
+            margin: 20px auto 0;
+            color: rgba(225, 236, 248, 0.82);
+            font-family: "Noto Sans", sans-serif;
+            font-size: clamp(1.02rem, 1.28vw, 1.18rem);
+            line-height: 1.78;
+            text-align: justify;
+        }
+
+        .project-figure-caption strong {
+            color: rgba(249, 252, 255, 0.97);
+            font-weight: 700;
+        }
+
+        .innovation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            width: min(1180px, calc(100% - 48px));
+            margin: 42px auto 0;
+        }
+
+        .innovation-card {
+            position: relative;
+            min-height: 220px;
+            padding: 28px 28px 26px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 16px;
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(14, 27, 46, 0.88),
+                    rgba(7, 15, 28, 0.78)
+                );
+            box-shadow:
+                0 18px 48px rgba(0, 0, 0, 0.26),
+                inset 0 1px 0 rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            text-align: left;
+        }
+
+        .innovation-card::after {
+            content: "";
+            position: absolute;
+            right: -36px;
+            bottom: -46px;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle,
+                rgba(91, 192, 255, 0.13),
+                transparent 68%
+            );
+        }
+
+        .innovation-index {
+            margin-bottom: 16px;
+            color: #86dcff;
+            font-family: "Google Sans", sans-serif;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+        }
+
+        .innovation-card h3 {
+            margin: 0 0 12px;
+            color: rgba(255, 255, 255, 0.96);
+            font-family: "Google Sans", "Noto Sans", sans-serif;
+            font-size: clamp(1.20rem, 1.55vw, 1.48rem);
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .innovation-card p {
+            margin: 0;
+            color: rgba(220, 232, 245, 0.76);
+            font-family: "Noto Sans", sans-serif;
+            font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+            line-height: 1.72;
+        }
+
+        #abstract,
+        #overview,
+        #camparison,
+        #video_results {
+            scroll-margin-top: 28px;
+        }
+
+        @media screen and (max-width: 900px) {
+            .project-figure-wrapper,
+            .project-figure-wrapper--wide,
+            .innovation-grid {
+                width: min(100% - 28px, 1380px);
+            }
+
+            .project-figure-caption {
+                text-align: left;
+                font-size: 1.02rem;
+            }
+
+            .innovation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .innovation-card {
+                min-height: auto;
+            }
+        }
+
+    
+        /* ==================== Final figure sizing and order ==================== */
+
+        /* Overview pipeline image: slightly smaller and centered */
+        .project-figure-wrapper--overview {
+            width: min(1080px, calc(100% - 64px)) !important;
+        }
+
+        /* Camparison table: noticeably smaller than before */
+        .project-figure-wrapper--camparison {
+            width: min(920px, calc(100% - 64px)) !important;
+        }
+
+        /* Keep captions aligned to the new image widths */
+        .project-figure-wrapper--overview .project-figure-caption {
+            max-width: 1020px;
+        }
+
+        .project-figure-wrapper--camparison .project-figure-caption {
+            max-width: 900px;
+        }
+
+        /* The teaser image now appears directly below Abstract */
+        #abstract + #teaser {
+            padding-top: 1.2rem;
+            padding-bottom: 2.2rem;
+        }
+
+        #abstract + #teaser .container {
+            max-width: 1180px;
+        }
+
+        #abstract + #teaser .teaser-panel {
+            width: min(1080px, calc(100% - 36px));
+            margin: 0 auto;
+        }
+
+        @media screen and (max-width: 900px) {
+            .project-figure-wrapper--overview,
+            .project-figure-wrapper--camparison {
+                width: min(100% - 28px, 1080px) !important;
+            }
+
+            #abstract + #teaser .teaser-panel {
+                width: min(100% - 28px, 1080px);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Fixed full-page background video.
+         Replace this file with your own video:
+         assets/videos/hero_background.mp4 -->
+    <div class="geostereo-page-bg">
+    <video
+        id="background-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+    >
+        <source src="./assets/videos/background_h264.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+    </video>
+</div>
+
+<script>
+    const backgroundVideo = document.getElementById("background-video");
+
+    backgroundVideo.muted = true;
+
+    backgroundVideo.play().catch((error) => {
+        console.error("Background video failed to play:", error);
+    });
+</script>
+
+
+<!-- Full-screen video cover. Replace the file below with your own background video. -->
+    <section class="geostereo-cover" id="home">
+<div class="geostereo-cover__glow" aria-hidden="true"></div>
+
+        <div class="geostereo-cover__content">
+            
+<div class="geostereo-cover__eyebrow">
+                <span class="geostereo-cover__eyebrow-dot"></span>
+                <span>ACM Multimedia 2026</span>
+            </div>
+
+            <div class="geostereo-cover__brand-row">
+                <img class="geostereo-cover__brand-logo"
+                    src="static/images/teaser_01.png"
+                    alt="GeoStereo logo">
+                <h1 class="geostereo-cover__brand" aria-label="GeoStereo">
+                    <span class="brand-geo">Geo</span><span class="brand-stereo">Stereo</span>
+                </h1>
+            </div>
+
+            <h2 class="geostereo-cover__subtitle">
+                A Unified Stereo Geometry Estimation Framework<br>
+                for <strong>Disparity</strong> and <strong>Surface Normal</strong>
+            </h2>
+
+            <div class="geostereo-cover__authors">
+                <div class="geostereo-cover__author-list">
+                    <a href="mailto:qizhewei@bit.edu.cn">Qizhe Wei<sup>*1</sup></a>
+                    <a href="mailto:xianda_guo@163.com">Xianda Guo<sup>*2</sup></a>
+                    <a href="mailto:daniellesry@gmail.com">Shaocong Xu<sup>1</sup></a>
+                    <a href="mailto:link05021124@gmail.com">Hong Li<sup>1,3</sup></a>
+                    <a href="mailto:runyi.yang@insait.ai">Runyi Yang<sup>4</sup></a>
+                    <a href="mailto:zhaohao@air.tsinghua.edu.cn">Hao Zhao<sup>‡1,5</sup></a>
+                </div>
+
+                <div class="geostereo-cover__affiliations">
+                    <span><sup>1</sup> BAAI, Beijing, China</span>
+                    <span><sup>2</sup> School of Computer Science, Wuhan University, Wuhan, China</span>
+                    <span><sup>3</sup> Beihang University, Beijing, China</span>
+                    <span><sup>4</sup> INSAIT, Sofia, Bulgaria</span>
+                    <span><sup>5</sup> Tsinghua University, Beijing, China</span>
+                </div>
+
+                <div class="geostereo-cover__author-note">
+                    <span><sup>*</sup> Equal contribution</span>
+                    <span><sup>‡</sup> Corresponding author</span>
+                </div>
+
+                <!-- Replace the three placeholder URLs below with the real project links. -->
+                <div class="geostereo-cover__project-links" aria-label="GeoStereo project links">
+                    <a class="geostereo-cover__project-link"
+                        href="https://arxiv.org/abs/XXXX.XXXXX"
+                        target="_blank" rel="noopener noreferrer">
+                        <i class="ai ai-arxiv" aria-hidden="true"></i>
+                        <span>ArXiv</span>
+                    </a>
+
+                    <a class="geostereo-cover__project-link"
+                        href="https://github.com/YOUR_USERNAME/GeoStereo"
+                        target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-github" aria-hidden="true"></i>
+                        <span>Code</span>
+                    </a>
+
+                    <a class="geostereo-cover__project-link"
+                        href="https://huggingface.co/YOUR_USERNAME/GeoStereo"
+                        target="_blank" rel="noopener noreferrer">
+                        <span class="geostereo-cover__hf-icon" aria-hidden="true">🤗</span>
+                        <span>Hugging Face</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="geostereo-cover__nav-wrap" aria-label="Table of contents">
+            <nav class="geostereo-cover__nav">
+                <a href="#abstract">Abstract</a>
+                <a href="#overview">Overview</a>
+                <a href="#camparison">Camparison</a>
+                <a href="#video_results">Video Results</a>
+            </nav>
+        </div>
+
+        <div class="geostereo-cover__scroll" aria-hidden="true">Scroll</div>
+    </section>
+<section class="section hero is-light" id="abstract">
+        <div class="container is-max-desktop">
+            <div class="columns is-centered has-text-centered">
+                <div class="column is-four-fifths">
+                    <h2 class="title is-3">Abstract</h2>
+                    <div class="content has-text-justified">
+                        <p>
+                            Stereo matching and surface normal estimation are fundamental tasks in 3D vision.
+                            However, existing methods often struggle to reliably capture the relationship between these properties,
+                            limiting their ability to enforce cross-geometry consistency and leading to suboptimal estimation quality.
+                            In this paper, we propose GeoStereo, a unified stereo geometry estimation framework that jointly
+                            predicts disparity and surface normals. We develop an effective design that extends stereo matching while preserving
+                            geometric accuracy, and incorporates diffusion-based priors for normal estimation. Specifically,
+                            GeoStereo connects a feed-forward stereo matching pipeline with a diffusion-based normal estimation branch through
+                            disparity-to-normal initialization. Under a shared feature extractor, our framework preserves task-specific designs
+                            that are better suited to the distinct properties of disparity and normal estimation, while enabling effective
+                            interaction between the two tasks. This unified design improves the overall robustness of the framework,
+                            leading to more stable and consistent predictions. Extensive experiments show that GeoStereo performs
+                            reliably in challenging scenarios, including low-light conditions, reflections, and transparent surfaces.
+                            Under zero-shot settings, it achieves Rank-1 disparity estimation on multiple stereo benchmarks,
+                            including KITTI and NYUv2, and obtains the best normal estimation error on several real indoor benchmarks,
+                            providing an effective solution for robust 3D geometry understanding.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section class="hero teaser" id="teaser">
+        <div class="container is-max-widescreen">
+            <div class="hero-body">
+                <div class="teaser-stack">
+                    <div class="teaser-panel">
+                        <img src="assets/images/output_dn.jpg" alt="Top teaser image">
+                        <p class="panel-caption"></p>
+                    </div>
+                </div>
+                <h2 class="subtitle has-text-centered" style="margin-top: 20px;">
+                    Zero-shot predictions on diverse indoor scenes, including robotics setups, office, restaurant, and large open interiors. 
+                            Given a stereo image pair, our method predicts disparity, surface normals, and metric point cloud reconstructions.
+                </h2>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="section hero" id="overview">
+        <div class="container has-text-centered">
+            <h2 class="title is-3">Overview</h2>
+        </div>
+
+        <div class="project-figure-wrapper project-figure-wrapper--overview">
+            <img
+                src="assets/images/pipe.png"
+                alt="Overview of the GeoStereo framework"
+            >
+
+            <p class="project-figure-caption">
+                <strong>Overview of our proposed framework.</strong>
+                A stereo pair is first processed by a shared feature extractor to obtain shared
+                features, which are aggregated to predict disparity and further refined by a
+                ConvGRU. The initial disparity is converted into a disparity-to-normal
+                initialization and, together with the shared left-view features and the
+                warp-to-left-view condition, is fed into a diffusion-based U-Net. The latent is
+                iteratively refined and decoded to produce the final normal map.
+            </p>
+        </div>
+
+        <div class="innovation-grid">
+            <article class="innovation-card">
+                <div class="innovation-index">01</div>
+                <h3>Unified Stereo Geometry Estimation</h3>
+                <p>
+                    GeoStereo couples feed-forward stereo matching with diffusion-based surface
+                    normal estimation under a shared feature extractor, allowing both tasks to
+                    exchange complementary geometric priors.
+                </p>
+            </article>
+
+            <article class="innovation-card">
+                <div class="innovation-index">02</div>
+                <h3>Disparity-to-Normal Initialization</h3>
+                <p>
+                    The initial disparity is converted into a coarse normal initialization,
+                    providing a structured starting point for diffusion denoising while preserving
+                    consistency with stereo geometry.
+                </p>
+            </article>
+
+            <article class="innovation-card">
+                <div class="innovation-index">03</div>
+                <h3>Warp-to-Left-View Guidance</h3>
+                <p>
+                    The right image is differentiably warped into the left-view coordinate system
+                    using predicted disparity, supplying aligned binocular cues for normal
+                    refinement in occluded and ambiguous regions.
+                </p>
+            </article>
+
+            <article class="innovation-card">
+                <div class="innovation-index">04</div>
+                <h3>Diffusion Priors for Robust Matching</h3>
+                <p>
+                    The diffusion branch contributes strong structural priors in low-light,
+                    reflective, transparent, and weak-texture regions, improving both disparity
+                    robustness and fine-grained surface geometry.
+                </p>
+            </article>
+        </div>
+    </section>
+
+
+    <section class="section hero" id="camparison">
+        <div class="container has-text-centered">
+            <h2 class="title is-3">Camparison</h2>
+        </div>
+
+        <div class="project-figure-wrapper project-figure-wrapper--camparison">
+            <img
+                src="assets/images/teaser02.png"
+                alt="Qualitative comparison with state-of-the-art methods"
+            >
+
+            <p class="project-figure-caption">
+                <strong>Qualitative comparison of zero-shot inference on diverse scenes.</strong>
+                All methods are trained on a mixture of public datasets. The examples include
+                challenging cases such as low-light conditions, reflections, and transparent
+                objects. The top three rows show disparity results, while the bottom row shows
+                surface normal predictions.
+            </p>
+        </div>
+    </section>
+
+
+    
+    <section class="section hero is-light" id="video_results">
+        <div class="container has-text-centered">
+            <h2 class="title is-3">Video Results</h2>
+            <p class="section-description has-text-centered">
+
+            </p>
+        </div>
+
+        <div class="video-gallery">
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <video controls playsinline preload="metadata">
+                        <source src="assets/videos/robot.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="comparison-caption">
+                    <h3>Point Cloud Video </h3>
+                    <p></p>
+                </div>
+            </div>
+
+                  <div class="video-card">
+                <div class="video-wrapper">
+                    <video controls playsinline preload="metadata">
+                        <source src="assets/videos/mirror.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="comparison-caption">
+                    <h3>Point Cloud Video </h3>
+                    <p></p>
+                </div>
+            </div>      
+<div class="video-card">
+                <div class="video-wrapper">
+                    <video controls playsinline preload="metadata">
+                        <source src="assets/videos/pingzi.mp4" type="video/mp4">
+                    </video>
+                </div>
+
+                
+                <div class="comparison-caption">
+                    <h3>Point Cloud Video </h3>
+                    <p></p>
+
+
+                </div>
+
+                
+            </div>
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <video controls playsinline preload="metadata">
+                        <source src="assets/videos/room.mp4" type="video/mp4">
+                    </video>
+                </div>
+
+                
+                <div class="comparison-caption">
+                    <h3>Point Cloud Video </h3>
+                    <p></p>
+
+
+                </div>
+
+                
+            </div>
+
+
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <video controls playsinline preload="metadata">
+                        <source src="assets/videos/boli.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="comparison-caption">
+                    <h3>Point Cloud Video </h3>
+                    <p></p>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <video controls playsinline preload="metadata">
+                        <source src="assets/videos/last.mp4" type="video/mp4">
+                    </video>
+                </div>
+
+                
+                <div class="comparison-caption">
+                    <h3>Point Cloud Video </h3>
+                    <p></p>
+
+
+                </div>
+
+                
+            </div>
+
+        </div>
+<div class="image-gallery">
+            <div class="comparison-grid">
+
+
+                <div class="comparison-card">
+                    <img src="assets/images/output_supp_compare.jpg" alt="SOTA comparison scene 2">
+                    <div class="comparison-caption">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+    </section>
+
+
+    </body>
+
+
+</html>
