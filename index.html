@@ -1548,33 +1548,7 @@
             padding: 12px 21px;
             font-size: 1.08rem;
         }
-
-        /* Project leader badge */
-        .author-with-role {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .author-role {
-            display: inline-flex;
-            align-items: center;
-            min-height: 24px;
-            padding: 3px 9px;
-            border: 1px solid rgba(126, 218, 255, 0.42);
-            border-radius: 999px;
-            background: rgba(55, 144, 190, 0.20);
-            color: #a9e8ff;
-            font-family: "Google Sans", "Noto Sans", sans-serif;
-            font-size: 0.68rem;
-            font-weight: 700;
-            line-height: 1;
-            letter-spacing: 0.045em;
-            text-transform: uppercase;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        }
-
-        /* Body typography */
+/* Body typography */
         body > section:not(.geostereo-cover) .title.is-3 {
             font-size: clamp(3rem, 4.7vw, 4.35rem) !important;
         }
@@ -1705,13 +1679,7 @@
             .geostereo-cover__author-list a {
                 font-size: 1.02rem;
             }
-
-            .author-role {
-                font-size: 0.60rem;
-                padding: 3px 7px;
-            }
-
-            .floating-section-nav {
+.floating-section-nav {
                 top: 10px;
                 right: 10px;
                 left: 10px;
@@ -1750,13 +1718,7 @@
                 margin-top: 30px;
                 font-size: 1.42rem !important;
             }
-
-            .author-with-role {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            .floating-section-nav {
+.floating-section-nav {
                 justify-content: flex-start;
             }
         }
@@ -1821,25 +1783,28 @@
 
             <div class="geostereo-cover__authors">
                 <div class="geostereo-cover__author-list">
-                    <a href="mailto:qizhewei@bit.edu.cn">Qizhe Wei<sup>*1</sup></a>
+                    <a href="mailto:qizhewei@bit.edu.cn">Qizhe Wei<sup>*1,3</sup></a>
                     <a href="mailto:xianda_guo@163.com">Xianda Guo<sup>*2</sup></a>
-                    <a href="mailto:daniellesry@gmail.com" class="author-with-role">Shaocong Xu<sup>1</sup><span class="author-role">Project Leader</span></a>
-                    <a href="mailto:link05021124@gmail.com">Hong Li<sup>1,3</sup></a>
-                    <a href="mailto:runyi.yang@insait.ai">Runyi Yang<sup>4</sup></a>
-                    <a href="mailto:zhaohao@air.tsinghua.edu.cn">Hao Zhao<sup>‡1,5</sup></a>
+                    <a href="mailto:daniellesry@gmail.com">Shaocong Xu<sup>‡1</sup></a>
+                    <a href="mailto:link05021124@gmail.com">Hong Li<sup>1,4</sup></a>
+                    <a href="mailto:runyi.yang@insait.ai">Runyi Yang<sup>5</sup></a>
+                    <a href="mailto:zhaohao@air.tsinghua.edu.cn">Hao Zhao<sup>†1,6</sup></a>
                 </div>
 
                 <div class="geostereo-cover__affiliations">
                     <span><sup>1</sup> BAAI, Beijing, China</span>
                     <span><sup>2</sup> School of Computer Science, Wuhan University, Wuhan, China</span>
-                    <span><sup>3</sup> Beihang University, Beijing, China</span>
-                    <span><sup>4</sup> INSAIT, Sofia, Bulgaria</span>
-                    <span><sup>5</sup> Tsinghua University, Beijing, China</span>
+                    <span><sup>3</sup> Beijing Institute of Technology, Beijing, China</span>
+                    <span><sup>4</sup> Beihang University, Beijing, China</span>
+                    <span><sup>5</sup> INSAIT, Sofia, Bulgaria</span>
+                    <span><sup>6</sup> AIR, Tsinghua University, Beijing, China</span>
+                    
                 </div>
 
                 <div class="geostereo-cover__author-note">
                     <span><sup>*</sup> Equal contribution</span>
-                    <span><sup>‡</sup> Corresponding author</span>
+                    <span><sup>‡</sup> Project leader</span>
+                    <span><sup>†</sup> Corresponding author</span>
                 </div>
 
                 <!-- Replace the three placeholder URLs below with the real project links. -->
@@ -1852,14 +1817,14 @@
                     </a>
 
                     <a class="geostereo-cover__project-link"
-                        href="https://github.com/YOUR_USERNAME/GeoStereo"
+                        href="https://github.com/qz-wei/GeoStereo"
                         target="_blank" rel="noopener noreferrer">
                         <i class="fab fa-github" aria-hidden="true"></i>
                         <span>Code</span>
                     </a>
 
                     <a class="geostereo-cover__project-link"
-                        href="https://huggingface.co/YOUR_USERNAME/GeoStereo"
+                        href="https://huggingface.co/qz-wei/GeoStereo"
                         target="_blank" rel="noopener noreferrer">
                         <span class="geostereo-cover__hf-icon" aria-hidden="true">🤗</span>
                         <span>Hugging Face</span>
@@ -1896,22 +1861,21 @@
                 <div class="column is-four-fifths">
                     <h2 class="title is-3">Abstract</h2>
                     <div class="content has-text-justified">
-                        <p>
-                            Stereo matching and surface normal estimation are fundamental tasks in 3D vision.
-                            However, existing methods often struggle to reliably capture the relationship between these properties,
-                            limiting their ability to enforce cross-geometry consistency and leading to suboptimal estimation quality.
-                            In this paper, we propose GeoStereo, a unified stereo geometry estimation framework that jointly
-                            predicts disparity and surface normals. We develop an effective design that extends stereo matching while preserving
-                            geometric accuracy, and incorporates diffusion-based priors for normal estimation. Specifically,
-                            GeoStereo connects a feed-forward stereo matching pipeline with a diffusion-based normal estimation branch through
-                            disparity-to-normal initialization. Under a shared feature extractor, our framework preserves task-specific designs
-                            that are better suited to the distinct properties of disparity and normal estimation, while enabling effective
-                            interaction between the two tasks. This unified design improves the overall robustness of the framework,
-                            leading to more stable and consistent predictions. Extensive experiments show that GeoStereo performs
-                            reliably in challenging scenarios, including low-light conditions, reflections, and transparent surfaces.
-                            Under zero-shot settings, it achieves Rank-1 disparity estimation on multiple stereo benchmarks,
-                            including KITTI and NYUv2, and obtains the best normal estimation error on several real indoor benchmarks,
-                            providing an effective solution for robust 3D geometry understanding.
+                                                <p>
+                            Stereo matching and surface normal estimation provide complementary
+                            geometric cues, yet existing methods often model them independently and
+                            remain unreliable in low-light, reflective, and transparent regions.
+                            We present GeoStereo, a unified stereo geometry estimation framework that
+                            jointly predicts disparity and surface normals. GeoStereo couples a
+                            feed-forward stereo branch with a diffusion-based normal branch through
+                            a shared feature extractor, disparity-to-normal initialization, and
+                            aligned cross-view guidance. This design allows diffusion priors to
+                            improve disparity estimation in ill-posed regions, while stereo geometry
+                            provides structured guidance for normal prediction. Extensive zero-shot
+                            experiments demonstrate strong generalization across challenging scenes.
+                            GeoStereo achieves Rank-1 disparity performance on multiple benchmarks,
+                            including KITTI and NYUv2, and obtains the best normal estimation error
+                            on several real indoor datasets.
                         </p>
                     </div>
                 </div>
