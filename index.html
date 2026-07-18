@@ -1474,131 +1474,7 @@
         }
 
     
-        /* ==================== Larger typography and floating navigation ==================== */
-
-        html {
-            font-size: 18px;
-        }
-
-        /* Cover typography */
-        .geostereo-cover__content {
-            width: min(1460px, calc(100% - 52px));
-            padding-top: 76px;
-            padding-bottom: 150px;
-        }
-
-        .geostereo-cover__eyebrow {
-            font-size: 1.12rem !important;
-            padding: 11px 21px;
-        }
-
-        .geostereo-cover__brand-logo {
-            width: clamp(108px, 10vw, 158px);
-            height: clamp(108px, 10vw, 158px);
-        }
-
-        .geostereo-cover__brand {
-            font-size: clamp(6.4rem, 11.6vw, 11.4rem) !important;
-        }
-
-        .geostereo-cover__subtitle {
-            max-width: 1240px;
-            margin-top: 42px;
-            font-size: clamp(2.05rem, 3.15vw, 3.12rem) !important;
-            line-height: 1.30;
-        }
-
-        .geostereo-cover__authors {
-            width: min(1320px, 100%);
-            margin-top: 34px;
-        }
-
-        .geostereo-cover__author-list {
-            gap: 12px 28px;
-        }
-
-        .geostereo-cover__author-list a {
-            font-size: clamp(1.20rem, 1.55vw, 1.43rem);
-            line-height: 1.65;
-        }
-
-        .geostereo-cover__affiliations {
-            max-width: 1280px;
-            margin-top: 14px;
-            font-size: clamp(0.94rem, 1.14vw, 1.10rem);
-            line-height: 1.75;
-        }
-
-        .geostereo-cover__author-note {
-            margin-top: 9px;
-            font-size: 0.91rem;
-        }
-
-        .geostereo-cover__project-links {
-            margin-top: 28px;
-        }
-
-        .geostereo-cover__project-link {
-            min-height: 50px;
-            padding: 0 23px;
-            font-size: 1.05rem;
-        }
-
-        .geostereo-cover__nav a {
-            padding: 12px 21px;
-            font-size: 1.08rem;
-        }
-/* Body typography */
-        body > section:not(.geostereo-cover) .title.is-3 {
-            font-size: clamp(3rem, 4.7vw, 4.35rem) !important;
-        }
-
-        #abstract .container {
-            max-width: 1160px !important;
-        }
-
-        #abstract .content {
-            max-width: 1100px;
-        }
-
-        #abstract .content p {
-            font-size: clamp(1.28rem, 1.55vw, 1.48rem) !important;
-            line-height: 1.90 !important;
-        }
-
-        #teaser .subtitle {
-            font-size: clamp(1.25rem, 1.55vw, 1.47rem) !important;
-            line-height: 1.78 !important;
-        }
-
-        .project-figure-caption {
-            font-size: clamp(1.16rem, 1.42vw, 1.33rem);
-            line-height: 1.80;
-        }
-
-        .innovation-index {
-            font-size: 0.96rem;
-        }
-
-        .innovation-card h3 {
-            font-size: clamp(1.38rem, 1.72vw, 1.67rem);
-        }
-
-        .innovation-card p {
-            font-size: clamp(1.08rem, 1.28vw, 1.23rem);
-            line-height: 1.75;
-        }
-
-        .comparison-caption h3 {
-            font-size: clamp(1.42rem, 1.75vw, 1.68rem);
-        }
-
-        .comparison-caption p,
-        .section-description {
-            font-size: clamp(1.10rem, 1.32vw, 1.26rem);
-        }
-
-        /* Floating navigation shown after leaving the cover */
+        /* ==================== Floating navigation ==================== */
         .floating-section-nav {
             position: fixed;
             top: 20px;
@@ -1659,27 +1535,7 @@
         }
 
         @media screen and (max-width: 900px) {
-            html {
-                font-size: 16px;
-            }
-
-            .geostereo-cover__content {
-                padding-top: 72px;
-                padding-bottom: 150px;
-            }
-
-            .geostereo-cover__brand {
-                font-size: clamp(4.5rem, 17vw, 7.5rem) !important;
-            }
-
-            .geostereo-cover__subtitle {
-                font-size: clamp(1.55rem, 4.6vw, 2.10rem) !important;
-            }
-
-            .geostereo-cover__author-list a {
-                font-size: 1.02rem;
-            }
-.floating-section-nav {
+            .floating-section-nav {
                 top: 10px;
                 right: 10px;
                 left: 10px;
@@ -1701,24 +1557,7 @@
         }
 
         @media screen and (max-width: 560px) {
-            .geostereo-cover__brand-row {
-                flex-direction: column;
-            }
-
-            .geostereo-cover__brand-logo {
-                width: 78px;
-                height: 78px;
-            }
-
-            .geostereo-cover__brand {
-                font-size: clamp(3.65rem, 18vw, 5.2rem) !important;
-            }
-
-            .geostereo-cover__subtitle {
-                margin-top: 30px;
-                font-size: 1.42rem !important;
-            }
-.floating-section-nav {
+            .floating-section-nav {
                 justify-content: flex-start;
             }
         }
